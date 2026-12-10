@@ -229,3 +229,134 @@ print("Supervivientes:",
       round(promedio_tarifa.loc[1], 2))
 
 print("\nAnalisis estadistico completado correctamente.")
+
+# Visualizaciones
+import matplotlib
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="darkgrid")
+
+GRAFICAS = OUTPUTS / "graficas"
+GRAFICAS.mkdir(exist_ok=True)
+
+def guardar_grafica(nombre):
+    plt.tight_layout()
+    plt.savefig(GRAFICAS / nombre, dpi=180)
+    plt.close()
+    print(f"Grafica generada: {nombre}")
+
+def grafica_barras(titulo, etiquetas, valores,
+                   nombre, colores, porcentaje=True):
+
+    fig, ax = plt.subplots(figsize=(10, 6))
+
+    barras = ax.bar(
+        etiquetas,
+        valores,
+        color=colores,
+        width=0.6
+    )
+
+    ax.bar_label(
+        barras,
+        fmt="%.2f%%" if porcentaje else "%.2f",
+        padding=5
+    )
+
+    ax.set_title(titulo, fontsize=16, fontweight="bold")
+
+    if porcentaje:
+        ax.set_ylabel("Supervivencia (%)")
+        ax.set_ylim(0, 100)
+    else:
+        ax.set_ylabel("Tarifa promedio")
+        ax.set_ylim(0, max(valores) * 1.25)
+
+    guardar_grafica(nombre)
+
+print("\n" + "=" * 60)
+print("GENERACION DE VISUALIZACIONES")
+print("=" * 60)
+
+# Grafica 1: Supervivencia general
+plt.figure(figsize=(8, 7))
+
+plt.pie(
+    [supervivientes, no_supervivientes],
+    labels=["Supervivientes", "No supervivientes"],
+    colors=["#0d9488", "#475569"],
+    autopct="%1.1f%%",
+    startangle=90,
+    wedgeprops={"edgecolor": "white", "width": 0.45}
+)
+
+plt.title(
+    "Supervivencia general del Titanic",
+    fontsize=16,
+    fontweight="bold"
+)
+
+guardar_grafica("01_supervivencia_general.png")
+
+# Grafica 2: Supervivencia por sexo
+grafica_barras(
+    "Supervivencia por sexo",
+    ["Mujeres", "Hombres"],
+    [
+        supervivencia_sexo.loc["female"],
+        supervivencia_sexo.loc["male"]
+    ],
+    "02_supervivencia_sexo.png",
+    ["#0d9488", "#334155"]
+)
+
+# Grafica 3: Supervivencia por clase
+grafica_barras(
+    "Supervivencia por clase del pasajero",
+    ["Primera", "Segunda", "Tercera"],
+    supervivencia_clase.reindex([1, 2, 3]).values,
+    "03_supervivencia_clase.png",
+    ["#0f766e", "#0891b2", "#64748b"]
+)
+
+# Grafica 4: Supervivencia por edad
+orden_edades = [
+    "Nino", "Joven", "Adulto",
+    "Adulto mayor", "Desconocida"
+]
+
+grafica_barras(
+    "Supervivencia por grupo de edad",
+    [
+        "Ninos", "Jovenes", "Adultos",
+        "Adultos mayores", "Desconocida"
+    ],
+    supervivencia_edad.reindex(orden_edades).values,
+    "04_supervivencia_edad.png",
+    ["#0d9488", "#0891b2", "#0369a1",
+     "#475569", "#94a3b8"]
+)
+
+# Grafica 5: Supervivencia segun grupo familiar
+grafica_barras(
+    "Supervivencia segun grupo familiar",
+    ["Con familiares", "Sin familiares"],
+    supervivencia_familia.reindex([0, 1]).values,
+    "05_supervivencia_familia.png",
+    ["#0d9488", "#475569"]
+)
+
+# Grafica 6: Tarifa y supervivencia
+grafica_barras(
+    "Tarifa promedio segun supervivencia",
+    ["No supervivientes", "Supervivientes"],
+    promedio_tarifa.reindex([0, 1]).values,
+    "06_tarifa_supervivencia.png",
+    ["#475569", "#0d9488"],
+    porcentaje=False
+)
+
+print("\nLas seis visualizaciones fueron generadas.")

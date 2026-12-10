@@ -98,3 +98,21 @@ para la clasificación por grupos.
 
 Los resultados describen asociaciones estadísticas
 y no necesariamente relaciones de causa y efecto.
+
+## Visualizaciones
+
+El proyecto genera seis gráficas:
+
+1. Supervivencia general de los pasajeros.
+2. Supervivencia según el sexo.
+3. Supervivencia según la clase del pasajero.
+4. Supervivencia por grupo de edad.
+5. Supervivencia según el grupo familiar.
+6. Tarifa promedio según la supervivencia.
+
+Las gráficas se generan automáticamente en formato PNG
+dentro del directorio outputs/graficas/.
+
+La variable IsAlone identifica la ausencia de familiares
+registrados en el dataset, pero no necesariamente significa
+que el pasajero viajaba sin amigos u otros acompañantes.
