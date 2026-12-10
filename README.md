@@ -58,3 +58,43 @@ El archivo original no se modifica.
 Las edades estimadas no representan las edades reales de
 los pasajeros. La sustitución puede afectar las estadísticas
 relacionadas con la distribución de edades.
+
+## Nuevas variables
+
+### FamilySize
+
+Representa el tamaño del grupo familiar del pasajero.
+
+FamilySize = SibSp + Parch + 1
+
+### IsAlone
+
+Identifica si el pasajero viajaba solo.
+
+- 1: viajaba solo.
+- 0: viajaba acompañado por familiares.
+
+### AgeGroup
+
+Clasifica a los pasajeros en grupos de edad:
+
+- Niño: menor de 12 años.
+- Joven: desde 12 hasta menos de 18 años.
+- Adulto: desde 18 hasta menos de 60 años.
+- Adulto mayor: 60 años o más.
+- Desconocida: edad originalmente faltante.
+
+Las edades estimadas no se consideran edades reales
+para la clasificación por grupos.
+
+## Análisis realizados
+
+1. Porcentaje general de supervivencia.
+2. Supervivencia según el sexo.
+3. Supervivencia según la clase del pasajero.
+4. Supervivencia según el grupo de edad.
+5. Supervivencia viajando solo o acompañado por familiares.
+6. Comparación de tarifas según la supervivencia.
+
+Los resultados describen asociaciones estadísticas
+y no necesariamente relaciones de causa y efecto.

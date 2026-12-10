@@ -115,3 +115,117 @@ df.to_csv(
 )
 
 print("\nDataset limpio generado correctamente.")
+
+# Creacion de nuevas variables
+print("\n" + "=" * 60)
+print("NUEVAS VARIABLES")
+print("=" * 60)
+
+df["FamilySize"] = df["SibSp"] + df["Parch"] + 1
+
+df["IsAlone"] = (df["FamilySize"] == 1).astype(int)
+
+df["AgeGroup"] = pd.cut(
+    df["Age"],
+    bins=[0, 12, 18, 60, float("inf")],
+    labels=["Nino", "Joven", "Adulto", "Adulto mayor"],
+    right=False
+)
+
+df["AgeGroup"] = df["AgeGroup"].cat.add_categories(
+    ["Desconocida"]
+)
+
+df.loc[df["AgeMissing"], "AgeGroup"] = "Desconocida"
+
+print("\n=== NUEVAS VARIABLES GENERADAS ===")
+
+print(df[[
+    "PassengerId",
+    "Age",
+    "FamilySize",
+    "IsAlone",
+    "AgeGroup"
+]].head(10).to_string())
+
+print("\n=== DISTRIBUCION POR EDAD ===")
+print(df["AgeGroup"].value_counts())
+
+print("\n=== PASAJEROS SOLOS Y ACOMPANADOS ===")
+print(df["IsAlone"].value_counts())
+
+df.to_csv(
+    OUTPUTS / "titanic_processed.csv",
+    index=False
+)
+
+print("\n" + "=" * 60)
+print("ANALISIS ESTADISTICO DEL TITANIC")
+print("=" * 60)
+
+# Analisis 1: Supervivencia general
+print("\n1. SUPERVIVENCIA GENERAL")
+
+supervivientes = int(df["Survived"].sum())
+no_supervivientes = len(df) - supervivientes
+tasa_supervivencia = df["Survived"].mean() * 100
+
+print("Supervivientes:", supervivientes)
+print("No supervivientes:", no_supervivientes)
+print(f"Tasa de supervivencia: {tasa_supervivencia:.2f}%")
+
+# Analisis 2: Supervivencia por sexo
+print("\n2. SUPERVIVENCIA POR SEXO")
+
+supervivencia_sexo = df.groupby(
+    "Sex"
+)["Survived"].mean() * 100
+
+print(supervivencia_sexo.round(2))
+
+# Analisis 3: Supervivencia por clase
+print("\n3. SUPERVIVENCIA POR CLASE")
+
+supervivencia_clase = df.groupby(
+    "Pclass"
+)["Survived"].mean() * 100
+
+print(supervivencia_clase.round(2))
+
+# Analisis 4: Supervivencia por grupo de edad
+print("\n4. SUPERVIVENCIA POR GRUPO DE EDAD")
+
+supervivencia_edad = df.groupby(
+    "AgeGroup",
+    observed=True
+)["Survived"].mean() * 100
+
+print(supervivencia_edad.round(2))
+
+# Analisis 5: Supervivencia segun acompanamiento
+print("\n5. SUPERVIVENCIA VIAJANDO SOLO O ACOMPANADO")
+
+supervivencia_familia = df.groupby(
+    "IsAlone"
+)["Survived"].mean() * 100
+
+print("Acompanados:",
+      round(supervivencia_familia.loc[0], 2), "%")
+
+print("Solos:",
+      round(supervivencia_familia.loc[1], 2), "%")
+
+# Analisis 6: Tarifa y supervivencia
+print("\n6. TARIFA PROMEDIO SEGUN SUPERVIVENCIA")
+
+promedio_tarifa = df.groupby(
+    "Survived"
+)["Fare"].mean()
+
+print("No supervivientes:",
+      round(promedio_tarifa.loc[0], 2))
+
+print("Supervivientes:",
+      round(promedio_tarifa.loc[1], 2))
+
+print("\nAnalisis estadistico completado correctamente.")
