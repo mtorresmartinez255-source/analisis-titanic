@@ -125,7 +125,7 @@ que el pasajero viajaba sin amigos u otros acompañantes.
 
 ## Instalación
 
-    git clone URL_DEL_REPOSITORIO
+    git clone https://github.com/mtorresmartinez255-source/analisis-titanic.git
     cd analisis-titanic
     python3 -m venv .venv
     source .venv/bin/activate
