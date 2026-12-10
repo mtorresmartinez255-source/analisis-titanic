@@ -116,3 +116,103 @@ dentro del directorio outputs/graficas/.
 La variable IsAlone identifica la ausencia de familiares
 registrados en el dataset, pero no necesariamente significa
 que el pasajero viajaba sin amigos u otros acompañantes.
+
+## Requisitos
+
+- Python 3.14.
+- Git.
+- Dependencias incluidas en requirements.txt.
+
+## Instalación
+
+    git clone URL_DEL_REPOSITORIO
+    cd analisis-titanic
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+
+## Obtención del dataset
+
+Descargar el archivo train.csv desde la fuente oficial:
+
+https://www.kaggle.com/competitions/titanic/data
+
+Es necesario aceptar las reglas de Kaggle para acceder al dataset.
+
+Colocar el archivo descargado en data/train.csv.
+
+El dataset original y los CSV procesados no se incluyen
+en GitHub debido a que no se ha confirmado su permiso
+de redistribución.
+
+## Ejecución
+
+    python src/analysis.py
+
+## Resultados
+
+| Indicador | Resultado |
+| --- | ---: |
+| Pasajeros analizados | 891 |
+| Edades completadas | 177 |
+| Cabinas desconocidas | 687 |
+| Puertos completados | 2 |
+| Supervivencia en primera clase | 62.96% |
+| Supervivencia en segunda clase | 47.28% |
+| Supervivencia en tercera clase | 24.24% |
+| Supervivencia de niños | 57.35% |
+| Supervivencia de jóvenes | 48.89% |
+| Supervivencia de adultos | 38.61% |
+| Supervivencia de adultos mayores | 26.92% |
+| Supervivencia con familiares | 50.56% |
+| Supervivencia sin familiares registrados | 30.35% |
+| Tarifa promedio de supervivientes | 48.40 |
+| Tarifa promedio de no supervivientes | 22.12 |
+
+## Conclusiones
+
+El análisis permitió identificar diferencias importantes
+en la supervivencia de los pasajeros del Titanic.
+
+Los pasajeros de primera clase presentaron un porcentaje
+de supervivencia superior al de segunda y tercera clase.
+
+Entre los grupos con edad conocida, los niños presentaron
+el mayor porcentaje de supervivencia.
+
+Los pasajeros con familiares registrados tuvieron un
+porcentaje de supervivencia mayor que aquellos sin
+familiares registrados.
+
+También se observó que los supervivientes habían pagado,
+en promedio, tarifas más altas.
+
+Estas diferencias permiten identificar patrones, pero no
+demuestran relaciones directas de causa y efecto.
+
+El preprocesamiento permitió conservar los 891 registros
+sin eliminar pasajeros por falta de información.
+
+## Archivos generados
+
+- outputs/titanic_clean.csv
+- outputs/titanic_processed.csv
+- outputs/graficas/01_supervivencia_general.png
+- outputs/graficas/02_supervivencia_sexo.png
+- outputs/graficas/03_supervivencia_clase.png
+- outputs/graficas/04_supervivencia_edad.png
+- outputs/graficas/05_supervivencia_familia.png
+- outputs/graficas/06_tarifa_supervivencia.png
+
+## Herramientas utilizadas
+
+Python, Pandas, Matplotlib, Seaborn, Git y GitHub.
+
+## Verificación del dataset
+
+Para comprobar la integridad del archivo descargado,
+ejecutar desde la carpeta principal:
+
+    sha256sum -c data/SHA256SUMS
+
+El resultado debe indicar que el archivo es correcto.
